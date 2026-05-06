@@ -1,0 +1,206 @@
+% =============================================================================
+%  由 md_template/main.md 自动生成
+%  编译: xelatex main.tex
+% =============================================================================
+\documentclass[aspectratio=169]{beamer}
+
+% ---- 中文支持 (ctex) ---------------------------------------------------------
+\usepackage{ctex}
+
+% ---- 常用包 -----------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+
+% ---- 样式 -------------------------------------------------------------------
+\usepackage{berry}
+
+% ---- 封面信息 ---------------------------------------------------------------
+\title{最简单的 Beamer 模板}
+\subtitle{基于 \LaTeX{} 的演示文稿}
+\author{作者姓名}
+\institute{所属机构}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{目录}
+  \tableofcontents
+\end{frame}
+
+\section{字体效果}
+
+\begin{frame}{字体效果}
+这是一段普通文本。
+  \begin{itemize}
+  \item \textbf{加粗} —— 使用 \texttt{\textbackslash textbf\{\}}
+  \item \textit{斜体} —— 使用 \texttt{\textbackslash textit\{\}}
+  \item \underline{下划线} —— 使用 \texttt{\textbackslash underline\{\}}
+  \item \alert{高亮} —— 使用 \texttt{\textbackslash alert\{\}}
+  \item \texttt{\textbackslash texttt\{\}} —— 使用 \texttt{\textbackslash texttt\{\}}
+  \item {\tiny 极小} {\small 小} {\large 大} {\huge 巨大}
+  \end{itemize}
+这是一个脚注的例子\footnote{这是脚注内容，位于页面底部}。
+LaTeX 的基础知识可参考 \cite{lamport}，Beamer 用法详见 \cite{tantau}。
+\end{frame}
+
+\section{列表环境}
+
+\begin{frame}{无序列表}
+  \begin{itemize}
+  \item 苹果
+  \item 香蕉
+  \item 樱桃
+    \begin{itemize}
+    \item 子项——甜樱桃
+    \item 子项——酸樱桃
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{有序列表}
+  \begin{enumerate}
+  \item 第一步：打开编辑器
+  \item 第二步：编写代码
+  \item 第三步：编译运行
+    \begin{enumerate}
+    \item 检查语法错误
+    \item 查看输出结果
+    \end{enumerate}
+  \end{enumerate}
+\end{frame}
+
+\section{动画}
+
+\begin{frame}{列表叠加效果}
+\label{sec:animation}
+  \begin{itemize}[<+->]
+  \item 逐条出现
+  \item 适合课堂讲解
+  \item 吸引观众注意力
+  \end{itemize}
+\end{frame}
+
+\section{公式、图片、表格、代码}
+
+\begin{frame}{数学公式}
+行内公式：$E = mc^2$
+行间公式：
+\begin{equation}
+\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}
+\label{eq:gaussian}
+\end{equation}
+多行公式：
+\begin{align}
+(a + b)^2 &= a^2 + 2ab + b^2 \label{eq:square} \\
+(a - b)^2 &= a^2 - 2ab + b^2 \notag
+\end{align}
+\end{frame}
+
+\begin{frame}{插入图片}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.4\textwidth]{assets/1.png}
+  \caption{示例图片，存放在 assets/ 目录下}
+  \label{fig:example}
+\end{figure}
+\end{frame}
+
+\begin{frame}{插入表格}
+\begin{table}[htbp]
+  \centering
+  \caption{实验结果对比}
+  \label{tab:result}
+  \begin{tabular}{llll}
+    \toprule
+    方法 & 准确率 & 召回率 & F1 \\
+    \midrule
+    Baseline & 0.82 & 0.79 & 0.80 \\
+    Ours & 0.91 & 0.88 & 0.89 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{frame}
+
+\begin{frame}[fragile]{插入代码}
+\begin{lstlisting}[caption=Hello World]
+def greet(name):
+    """打印问候语"""
+    print(f"Hello, {name}!")
+
+greet("Beamer")
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}{Block 环境}
+\begin{block}{普通 Block}
+用于一般性说明文字。
+\end{block}
+\begin{alertblock}{警告 Block}
+用于重要提示或警告信息。
+\end{alertblock}
+\begin{exampleblock}{示例 Block}
+用于展示示例或正面结果。
+\end{exampleblock}
+\end{frame}
+
+\section{双栏排版}
+
+\begin{frame}{双栏排版}
+\label{sec:columns}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\textbf{左栏}
+  \begin{itemize}
+  \item 第一项
+  \item 第二项
+  \item 第三项
+  \end{itemize}
+\column{0.45\textwidth}
+\textbf{右栏}
+这里可以放图片：
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/1.png}
+\end{figure}
+\end{columns}
+\end{frame}
+
+\begin{frame}{双栏公式与文字}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\textbf{文字描述}
+  \begin{itemize}
+  \item 左侧解释公式含义
+  \item 右侧展示公式
+  \end{itemize}
+\column{0.45\textwidth}
+\textbf{数学公式}
+\[
+f(x) = \int_{0}^{\infty} \frac{\sin x}{x}\,dx
+\]
+\end{columns}
+\end{frame}
+
+\begin{frame}{参考文献}
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{frame}
+
+\begin{frame}{致谢}
+\begin{center}
+\vfill
+{\Huge 谢谢！}\\[1em]
+{\Large 欢迎提问}\\[2em]
+\small
+幻灯片源码：\url{https://example.com}
+\vfill
+\end{center}
+\end{frame}
+
+\end{document}

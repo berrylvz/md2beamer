@@ -1,0 +1,46 @@
+% =============================================================================
+%  beamertemplate.sty — Beamer 样式文件
+%  在 main.tex 中 \usepackage{beamertemplate} 即可加载
+% =============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamertemplate}[2026/05/06 Beamer style template]
+
+% ---- 依赖包 -----------------------------------------------------------------
+\RequirePackage{listings}
+\RequirePackage{xcolor}
+
+% ---- 主题 -------------------------------------------------------------------
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% ---- 代码样式 ---------------------------------------------------------------
+\lstset{
+  language        = Python,
+  basicstyle      = \small\ttfamily,
+  keywordstyle    = \bfseries\color{blue!70!black},
+  commentstyle    = \color{green!50!black},
+  stringstyle     = \color{red!60!black},
+  backgroundcolor = \color{gray!5},
+  frame           = single,
+  rulecolor       = \color{gray!30},
+  breaklines      = true,
+  captionpos      = b,
+  tabsize         = 4,
+  showstringspaces = false,
+}
+
+% ---- 页脚：只保留页码 -------------------------------------------------------
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{navigation symbols}{}
+
+% ---- 章节标题页 -------------------------------------------------------------
+\AtBeginSection[]{
+  \begin{frame}
+    \centering
+    \vfill
+    {\Huge\bfseries\insertsection}\par
+    \vfill
+  \end{frame}
+}
+
+\endinput
