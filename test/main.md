@@ -6,11 +6,11 @@ institute: "所属机构"
 date: today
 ---
 
-<!-- titlepage -->
+@titlepage
 
 ## 目录
 
-<!-- toc -->
+@toc
 
 # 字体效果
 
@@ -101,15 +101,15 @@ greet("Beamer")
 
 ## Block 环境
 
-@block 普通 Block
+@blk 普通 Block
 用于一般性说明文字。
 @
 
-@alertblock 警告 Block
+@alertblk 警告 Block
 用于重要提示或警告信息。
 @
 
-@exampleblock 示例 Block
+@exampleblk 示例 Block
 用于展示示例或正面结果。
 @
 
@@ -117,14 +117,14 @@ greet("Beamer")
 
 ## 双栏排版 {#sec:columns}
 
-@columns [T]
-@column {0.45}
+@cols [T]
+@col {0.45}
 **左栏**
 - 第一项
 - 第二项
 - 第三项
 
-@column {0.45}
+@col {0.45}
 **右栏**
 这里可以放图片：
 ![](assets/1.png){w=}
@@ -132,13 +132,13 @@ greet("Beamer")
 
 ## 双栏公式与文字
 
-@columns [T]
-@column {0.45}
+@cols [T]
+@col {0.45}
 **文字描述**
 - 左侧解释公式含义
 - 右侧展示公式
 
-@column {0.45}
+@col {0.45}
 **数学公式**
 $$
 f(x) = \int_{0}^{\infty} \frac{\sin x}{x}\,dx

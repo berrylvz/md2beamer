@@ -53,8 +53,8 @@ date: today          # 自动转为 \today
 
 | 语法 | 说明 |
 |------|------|
-| `<!-- titlepage -->` | 标题页 |
-| `<!-- toc -->` | 目录页（放在 `## 目录` 帧内） |
+| `@titlepage` | 标题页 |
+| `@toc` | 目录页（放在 `## 目录` 帧内） |
 | `# 章节名` | 新章节（自动生成章节标题页） |
 | `## 帧标题` | 新幻灯片页面 |
 | `## [fragile] 标题` | 带 fragile 选项的帧（用于代码） |
@@ -132,15 +132,15 @@ def greet(name):
 ### Block 环境
 
 ```markdown
-@block 普通 Block
+@blk 普通 Block
 普通说明文字。
 @
 
-@alertblock 警告 Block
+@alertblk 警告 Block
 重要提示或警告信息。
 @
 
-@exampleblock 示例 Block
+@exampleblk 示例 Block
 展示示例或正面结果。
 @
 ```
@@ -148,12 +148,12 @@ def greet(name):
 ### 双栏排版
 
 ```markdown
-@columns [T]
-@column {0.45}
+@cols [T]
+@col {0.45}
 **左栏**
 - 内容
 
-@column {0.45}
+@col {0.45}
 **右栏**
 - 内容
 @

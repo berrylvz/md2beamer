@@ -9,8 +9,8 @@ Usage:
 
 Syntax supported:
   YAML front matter           doc metadata
-  <!-- titlepage -->          title frame
-  <!-- toc -->                table of contents
+  @titlepage                 title frame
+  @toc                       table of contents
   # Section                   \section{}
   ## Frame title              \begin{frame}{}
   ## [opts] Title {#label}    frame with options and label
@@ -26,9 +26,9 @@ Syntax supported:
   |...|                       tabular table
   : caption {#label}          table caption
   ```lang {opts}              lstlisting
-  @block Title                beamer block environments (@block/@alertblock/@exampleblock)
-  @columns [T]                columns environment
-  @column {width}             \column{} (plain number auto-appends \textwidth)
+  @blk Title                  beamer block environments (@blk/@alertblk/@exampleblk)
+  @cols [T]                   columns environment
+  @col {width}                \column{} (plain number auto-appends \textwidth)
   @center                     center environment
   @bibliography [sty] [f]     references frame
   [text](#label){.button}     \beamergotobutton hyperref
@@ -309,13 +309,8 @@ class Converter:
                 self._handle_display_math()
                 continue
 
-            # Div (@)
-            if stripped.startswith('@') and not stripped.startswith('@@'):
-                self._handle_div()
-                continue
-
-            # Comment / directive
-            if stripped == '<!-- titlepage -->':
+            # Special directives (must come before general @ div handler)
+            if stripped == '@titlepage':
                 self.close_frame()
                 self.emit(r'\begin{frame}')
                 self.emit(r'  \titlepage')
@@ -324,7 +319,30 @@ class Converter:
                 self.idx += 1
                 continue
 
-            if stripped == '<!-- toc -->':
+            if stripped == '@toc':
+                if self.in_frame:
+                    self.emit(r'  \tableofcontents')
+                else:
+                    self.emit(r'\begin{frame}{目录}')
+                    self.emit(r'  \tableofcontents')
+                    self.emit(r'\end{frame}')
+                    self.emit()
+                self.idx += 1
+                continue
+
+            # Div (@)
+            if stripped.startswith('@') and not stripped.startswith('@@'):
+                self._handle_div()
+                continue
+                self.close_frame()
+                self.emit(r'\begin{frame}')
+                self.emit(r'  \titlepage')
+                self.emit(r'\end{frame}')
+                self.emit()
+                self.idx += 1
+                continue
+
+            if stripped == '@toc':
                 if self.in_frame:
                     self.emit(r'  \tableofcontents')
                 else:
@@ -503,8 +521,10 @@ class Converter:
                     self.emit(r'\end{columns}')
                 elif dt == 'center':
                     self.emit(r'\end{center}')
-                elif dt in ('block', 'alertblock', 'exampleblock'):
-                    self.emit(r'\end{' + dt + '}')
+                elif dt in ('blk', 'alertblk', 'exampleblk'):
+                    # Convert blk → block for LaTeX
+                    latex_name = dt.replace('blk', 'block')
+                    self.emit(r'\end{' + latex_name + '}')
                 # column has no \end{} pair
             self.idx += 1
             return
@@ -517,7 +537,7 @@ class Converter:
         if not hasattr(self, '_div_stack'):
             self._div_stack = []
 
-        if div_type == 'columns':
+        if div_type == 'cols':
             m = re.search(r'\[([^\]]+)\]', div_args)
             col_opt = m.group(1) if m else 'T'
             self.emit(r'\begin{columns}[' + col_opt + ']')
@@ -525,7 +545,7 @@ class Converter:
             self.idx += 1
             return
 
-        if div_type == 'column':
+        if div_type == 'col':
             # Strip optional surrounding braces
             cw = div_args.strip('{}')
             if cw and re.match(r'^[\d.]+$', cw):
@@ -534,8 +554,9 @@ class Converter:
             self.idx += 1
             return
 
-        if div_type in ('block', 'alertblock', 'exampleblock'):
-            self.emit(r'\begin{' + div_type + '}{' + div_args + '}')
+        if div_type in ('blk', 'alertblk', 'exampleblk'):
+            latex_name = div_type.replace('blk', 'block')
+            self.emit(r'\begin{' + latex_name + '}{' + div_args + '}')
             self._div_stack.append(div_type)
             self.idx += 1
             return
