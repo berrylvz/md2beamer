@@ -334,24 +334,6 @@ class Converter:
             if stripped.startswith('@') and not stripped.startswith('@@'):
                 self._handle_div()
                 continue
-                self.close_frame()
-                self.emit(r'\begin{frame}')
-                self.emit(r'  \titlepage')
-                self.emit(r'\end{frame}')
-                self.emit()
-                self.idx += 1
-                continue
-
-            if stripped == '@toc':
-                if self.in_frame:
-                    self.emit(r'  \tableofcontents')
-                else:
-                    self.emit(r'\begin{frame}{目录}')
-                    self.emit(r'  \tableofcontents')
-                    self.emit(r'\end{frame}')
-                    self.emit()
-                self.idx += 1
-                continue
 
             # Section heading
             if stripped.startswith('# ') and not stripped.startswith('## '):

@@ -2,66 +2,56 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Build & Convert
+## Workflow
+
+```
+md_template/main.md  ──[python3 md2beamer.py]──►  tex_template/main.tex  ──[xelatex × 2 + bibtex]──►  PDF
+```
+
+## Commands
 
 ```bash
-python3 md2beamer.py                                          # default: md_template/main.md → tex_template/main.tex
+python3 md2beamer.py                                    # default convert
 python3 md2beamer.py --md path/to/file.md --tex path/to/file.tex  # custom paths
+
+cd tex_template && xelatex main.tex && bibtex main && xelatex main.tex && xelatex main.tex
 ```
 
-To compile the generated LaTeX (requires TeX Live with ctex + Noto Sans CJK SC):
-```bash
-cd tex_template
-xelatex main.tex
-bibtex main
-xelatex main.tex
-xelatex main.tex
-```
+## Key Architecture
 
-## Project Structure
+- **`md2beamer.py`** — single-file state-machine converter (no 3rd-party deps). Uses regex-based YAML front matter parsing, math placeholder protection, stack-based list nesting, and `@`-prefixed div directives for block environments.
+- **`md_template/main.md`** — source content in a custom markdown-like syntax
+- **`tex_template/berry.sty`** — visual style (Madrid theme, listings colors, footline, section title pages); content and style are fully separated
 
-- `md_template/main.md` — source content in custom markdown-like syntax
-- `tex_template/main.tex` — generated LaTeX Beamer output
-- `tex_template/berry.sty` — style/theme package (Madrid theme, lstset, footline, section pages)
-- `tex_template/refs.bib` — BibTeX bibliography entries
-- `md2beamer.py` — the converter script
+## Syntax Quick Reference (→ LaTeX)
 
-## Architecture
-
-The workflow is: edit `md_template/main.md` → run `python3 md2beamer.py` → compile `tex_template/main.tex`.
-
-Style is separate from content: `berry.sty` controls all visual appearance; the generated `.tex` only contains slide content.
-
-## Custom Markdown Syntax
-
-See the docstring at the top of `md2beamer.py` for the full syntax reference. Key constructs:
-
-```
-# Section Title               → \section{}
-## Frame Title {#label}       → \begin{frame}{}  + \label{} optionally
-## [fragile] Title             → \begin{frame}[fragile]{}
-**bold**  *italic*  ++underline++  ==alert==
-`code`                        → \texttt{} (auto-escapes braces and backslash)
-~footnote~                    → \footnote{}
-[@cite]                       → \cite{}
-$$ math $$ {#eq:label}        → display math with optional equation label
-![caption](path){w=0.4 #fig}  → figure with \includegraphics (w= auto-appends \textwidth)
-| col1 | col2 |               → pipe table → \tabular
-: caption {#tab:label}        → table caption with label
-@block Title ... @            → beamer block environments (@block/@alertblock/@exampleblock)
-@columns [T] @column {0.45} ... @  → two-column layout
-@center ... @                 → center environment
-@bibliography [style] [file]  → references frame
-<!-- titlepage -->            → title frame with \titlepage
-<!-- toc -->                  → table of contents frame
-+-> at start of list item     → overlay spec [<+->] on itemize
-```
-
-Button link for cross-references: `[text](#label){.button}` → `\hyperref[label]{\beamergotobutton{text}}`
+| Input | Output |
+|-------|--------|
+| `@titlepage` | `\begin{frame} \titlepage \end{frame}` |
+| `@toc` | `\tableofcontents` (inside frame) or standalone frame |
+| `# Title` | `\section{Title}` + auto section page (defined in berry.sty) |
+| `## Title {#label}` | `\begin{frame}{Title}` + `\label{label}` |
+| `## [fragile] Title` | `\begin{frame}[fragile]{Title}` |
+| `**bold**` / `*italic*` / `++underline++` / `==alert==` | `\textbf{}` / `\textit{}` / `\underline{}` / `\alert{}` |
+| `` `code` `` | `\texttt{}` (braces/backslash auto-escaped) |
+| `~footnote~` | `\footnote{}` |
+| `[@citekey]` | `\cite{citekey}` |
+| `$E=mc^2$` / `$$...$$ {#eq:label}` | inline math / `equation` with optional `\label` |
+| `![caption](path){w=0.4 #fig}` | `\includegraphics[width=0.4\textwidth]` + `\caption` + `\label` |
+| `\| col1 \| col2 \|` | `\tabular` with booktabs |
+| `: caption {#tab:label}` before a pipe table | `\caption{}` + `\label{}` |
+| `` ```lang {caption=X} `` | `\begin{lstlisting}[caption=X]` |
+| `@blk Title ... @` / `@alertblk` / `@exampleblk` | beamer `block` / `alertblock` / `exampleblock` |
+| `@cols [T]` / `@col {0.45}` / `@` | `columns` environment (numeric width → `\textwidth`) |
+| `@center ... @` | `center` environment |
+| `@bibliography [unsrt] [refs]` | `\bibliographystyle{}` + `\bibliography{}` frame |
+| `[text](#label){.button}` | `\hyperref[label]{\beamergotobutton{text}}` |
+| `- item` / `1. item` | `itemize` / `enumerate` (2-space indentation = nesting) |
+| `- +-> item` | overlay `[<+->]` on itemize (common overlay promotes to env level) |
 
 ## Key Packages
 
 - `ctex` — Chinese typesetting
-- `listings` / `xcolor` — code highlighting (configured in `berry.sty`)
+- `listings` + `xcolor` — code highlighting (configured in `berry.sty`)
 - `booktabs` — professional tables
-- `hyperref` — clickable cross-references and PDF links
+- `hyperref` — clickable cross-references
